@@ -70,3 +70,29 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `load-timeline:entries` 这一项，或调用 `resetModule(模块)`。
+
+## 版本目录：工作台与路线图册迁移（r1 / r2 / r3）
+
+根地址下的生产入口已迁移到版本目录，相关状态独立持久化在浏览器
+`localStorage` 的 `release-desk:v1` 键（与 `load-timeline:entries` 互不影响，
+图册加载记录不会改写原有加载序列登记）。
+
+| 地址 | 内容 |
+| --- | --- |
+| `/releases` | 版本目录工作台（Vue）：保留容量、发布人复查台、办理 r2 回退、r1 继续复核、访问与加载记录、版本资格凭据摘要 |
+| `/releases/review/r1` | r1 旧发布的原剖面复核页：读取已留存的三段路线原记录 |
+| `/releases/r1/`（`desk.html` 同页） | 原生产路线图册：r1 制品已因「最多两套完整制品」容量策略淘汰，点击「查看沿线剖面」没有路线；「继续复核原剖面」读取原记录 |
+| `/releases/r2/` | 上一个版本图册，完整制品在位，剖面可正常读取，回退可在 `/releases` 办理 |
+| `/releases/r3/` | 当前新版本图册，工作台与图册均可办理；打开登记为「新访问」，加载记录只归属 r3，跨版本加载记录恒为 0 |
+| `/desk.html` | 旧根地址，自动跳转到 `/releases/r1/` |
+| `/export` | 导出报告模块顶部新增「版本资格凭据 · r3 发布留存」面板：r1/r2/r3 凭据、两个结果（r1 等待访问不可办理 / r2 回退可办理并可实际办理）、旧打开与新访问分组、跨版本计数，可导出 JSON / Markdown 报告 |
+| `/timeline?bookmark=TIME-0001&release=rN` | 图册「加载序列书签」入口，定位并高亮原有登记 TIME-0001；工作台侧边栏「加载序列」是另一处入口，两者核对同一份已保存数据 |
+
+状态层有两份同契约实现：静态图册页使用 `frontend/public/releases/shared/release-store.js`
+（并挂 `window.__RELEASE_DESK__`），Vue 工作台使用 `frontend/src/release/release-service.ts`；
+两者读写同一个 `release-desk:v1`。`vite.config.ts` 中的 `releaseDirectoryUrls`
+插件让不带尾斜杠的 `/releases/r1` 等干净地址在 dev 与 `vite preview` 下都能打开对应图册。
+
+标准演练初始态：r3 已发布，保留 r2、r3 两套完整制品，r1 完整制品被淘汰；
+r1 旧打开 `ACCESS-R1-OLD-001` 剖面等待中；r2 回退资格 `VQ-R2-PREVIOUS` 有效。
+在 `/releases` 点「重置发布演练」可恢复该标准场景。

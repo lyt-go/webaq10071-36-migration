@@ -3,9 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>加载时序图</title>
+    <title>加载时序图 · 工作台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23175849'/%3E%3Cpath d='M14 46 L32 12 L50 46 L32 36 Z' fill='%23dce9cc'/%3E%3Ccircle cx='32' cy='47' r='4' fill='%23ab6e29'/%3E%3C/svg%3E" />
+    <style>
+      .root-entry-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        align-items: center;
+        padding: 8px 20px;
+        background: #173c32;
+        font: 13px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .root-entry-bar .bar-brand { color: #fff; font-weight: 700; margin-right: 8px; }
+      .root-entry-bar a { color: #d5e4db; text-decoration: none; padding: 2px 6px; border-radius: 6px; }
+      .root-entry-bar a:hover { background: #254d40; color: #fff; }
+      .root-entry-bar a.current { background: #dce9cc; color: #163e32; font-weight: 700; }
+    </style>
   </head>
-  <body><nav><a href="/desk.html">查阅路线图册</a></nav>
+  <body>
+    <nav class="root-entry-bar" aria-label="版本目录生产入口" data-testid="root-entry-bar">
+      <span class="bar-brand">加载时序图</span>
+      <a href="/" data-testid="root-entry-workbench">根工作台</a>
+      <a href="/releases" data-testid="root-entry-release-console">版本目录工作台</a>
+      <a href="/releases/r3/" class="current" data-testid="root-entry-atlas-r3">路线图册 r3（当前）</a>
+      <a href="/releases/r2/" data-testid="root-entry-atlas-r2">路线图册 r2（可回退）</a>
+      <a href="/releases/r1/" data-testid="root-entry-atlas-r1">原生产页面 r1</a>
+      <a href="/desk.html" data-testid="root-entry-legacy-desk">旧 /desk.html 地址</a>
+    </nav>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

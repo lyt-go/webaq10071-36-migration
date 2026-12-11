@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-release="r3">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册 · r3（/releases/r3，当前版本）</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23175849'/%3E%3Cpath d='M14 46 L32 12 L50 46 L32 36 Z' fill='%23dce9cc'/%3E%3Ccircle cx='32' cy='47' r='4' fill='%23ab6e29'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/releases/shared/atlas.css" />
+  </head>
+  <body>
+    <header class="atlas-topbar">
+      <a class="atlas-brand" href="/">加载时序图 · 工作台</a>
+      <nav aria-label="版本目录导航">
+        <a href="/releases" data-testid="atlas-workbench-entry">版本目录工作台</a>
+        <a
+          href="/timeline?bookmark=TIME-0001&amp;release=r3"
+          rel="bookmark"
+          data-testid="atlas-timeline-bookmark"
+        >加载序列书签</a>
+        <a href="/releases/r1/">r1 图册</a>
+        <a href="/releases/r2/">r2 图册</a>
+        <a href="/releases/r3/" aria-current="page">r3 图册</a>
+      </nav>
+    </header>
+
+    <main class="atlas-main" data-testid="atlas-page" data-release="r3">
+      <p class="atlas-crumb">
+        版本目录 / <strong data-slot="release-label">r3</strong> / 路线图册
+        （本次新发布的当前版本，发布目录 <code>/releases/r3</code>）
+      </p>
+      <h1>现场路线图册</h1>
+      <p class="atlas-sub" data-slot="route-name">北岭步道 · 三段观察路线（r3 发布）</p>
+
+      <div class="atlas-badges">
+        <span class="badge current" data-slot="role-badge">r3 · 本次新发布版本（当前）</span>
+        <span class="badge current" data-slot="artifact-badge">完整制品在位（保留容量内）</span>
+        <span class="badge neutral" data-testid="atlas-access-kind">新访问登记</span>
+      </div>
+
+      <section class="panel provenance" data-testid="profile-provenance">
+        剖面来源发布：<strong data-slot="provenance-release">r3</strong>
+        （发布目录 <code data-slot="provenance-dir">/releases/r3</code>）
+        ｜ 版本资格凭据 <code data-slot="credential-id">VQ-R3-CURRENT</code>
+        ｜ 可经<a href="/timeline?bookmark=TIME-0001&amp;release=r3" rel="bookmark">加载序列书签</a>
+        核对原有登记 TIME-0001
+      </section>
+
+      <div class="access-banner ok" data-testid="access-banner" aria-live="polite"></div>
+
+      <div class="atlas-actions">
+        <button id="open" class="atlas-btn primary" data-testid="open-profile" type="button">
+          查看沿线剖面
+        </button>
+        <a class="atlas-btn secondary" href="/releases" data-testid="goto-release-console">
+          打开新版工作台（版本目录）
+        </a>
+      </div>
+
+      <section id="profile" data-testid="profile" aria-live="polite"></section>
+
+      <section class="panel" style="margin-top:16px;">
+        <h2 style="font-size:16px;margin:0 0 10px;">版本与保留状态</h2>
+        <div data-slot="release-meta"></div>
+      </section>
+
+      <p class="atlas-foot">
+        发布切换之后，r3 图册的每次成功打开只写入归属 r3 的加载序列记录，
+        跨版本加载记录为 0；两处加载序列入口（工作台侧边栏「加载序列」与本页书签）
+        都能核对浏览器中原本保存的登记数据。
+      </p>
+    </main>
+
+    <script type="module" src="/releases/shared/atlas.js"></script>
+  </body>
+</html>

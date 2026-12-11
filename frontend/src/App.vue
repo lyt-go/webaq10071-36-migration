@@ -7,6 +7,18 @@
           {{ item.label }}
         </RouterLink>
       </nav>
+      <div class="side-release" data-testid="side-release-links">
+        <p class="side-release-title">版本目录 · 路线图册</p>
+        <a class="nav-item side-external" href="/releases/r3/" data-testid="side-atlas-r3">
+          路线图册 r3（当前）↗
+        </a>
+        <a class="nav-item side-external" href="/releases/r2/" data-testid="side-atlas-r2">
+          路线图册 r2（可回退）↗
+        </a>
+        <a class="nav-item side-external" href="/releases/r1/" data-testid="side-atlas-r1">
+          旧图册 r1（原生产页）↗
+        </a>
+      </div>
       <div class="side-footer">
         <button class="btn-side ghost" type="button" @click="downloadFullReport">完整导出JSON</button>
         <button class="btn-side ghost" type="button" @click="downloadCrossModule">跨模块CSV</button>
@@ -61,6 +73,7 @@ function resetAll() {
 
 const navItems = [
   { label: "运营概览", path: "/" },
+  { label: "版本目录", path: "/releases" },
   { label: "加载序列", path: "/timeline" },
   { label: "DNS解析", path: "/dns" },
   { label: "TCP连接", path: "/tcp" },

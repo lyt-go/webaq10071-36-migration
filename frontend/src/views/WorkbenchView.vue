@@ -21,6 +21,26 @@
       </div>
     </header>
 
+    <ReleaseCredentialPanel v-if="meta.key === 'export'" />
+
+    <div
+      v-if="bookmarkInfo"
+      class="bookmark-banner"
+      data-testid="bookmark-banner"
+      role="status"
+    >
+      <span>
+        加载序列书签核对：登记编号
+        <strong data-testid="bookmark-code">{{ bookmarkInfo.code }}</strong>
+        ｜ 页面路径 {{ bookmarkInfo.pagePath || '—' }}
+        ｜ 负责人 {{ bookmarkInfo.owner || '—' }}
+        ｜ 当前状态 {{ bookmarkInfo.status }}
+        <template v-if="bookmarkRelease">｜来自版本目录 {{ bookmarkRelease }} 图册书签</template>
+        ｜已保存登记原样可查
+      </span>
+      <button class="link" type="button" data-testid="bookmark-clear" @click="clearBookmark">清除书签</button>
+    </div>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -60,7 +80,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
+        <tr
+          v-for="row in rows"
+          :key="String(row.id)"
+          :data-testid="`row-${row.id}`"
+          :data-status="String(row.status)"
+          :class="{ 'bookmark-row': isBookmarkedRow(row) }"
+          :data-bookmark-row="isBookmarkedRow(row) ? bookmarkCode : undefined"
+        >
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
@@ -108,7 +135,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -122,8 +150,11 @@ import {
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
 import { domainFor } from '@/domain'
+import ReleaseCredentialPanel from '@/components/ReleaseCredentialPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
+const route = useRoute()
+const router = useRouter()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
@@ -133,6 +164,43 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+
+// 版本目录图册的「加载序列书签」入口：/timeline?bookmark=TIME-0001&release=r1
+const bookmarkCode = ref('')
+const bookmarkRelease = ref('')
+
+const bookmarkInfo = computed(() => {
+  if (!bookmarkCode.value) return null
+  const row = rows.value.find((item) => String(item['登记编号'] ?? '') === bookmarkCode.value)
+  if (!row) {
+    return { code: bookmarkCode.value, pagePath: '', owner: '', status: '书签定位中…' }
+  }
+  return {
+    code: bookmarkCode.value,
+    pagePath: String(row['页面路径'] ?? ''),
+    owner: String(row['负责人'] ?? ''),
+    status: String(row.status ?? ''),
+  }
+})
+
+function isBookmarkedRow(row: EntryRow): boolean {
+  return !!bookmarkCode.value && String(row['登记编号'] ?? '') === bookmarkCode.value
+}
+
+function syncBookmarkFromQuery(): void {
+  const code = route.query.bookmark
+  bookmarkCode.value = typeof code === 'string' && code.trim() ? code.trim() : ''
+  const release = route.query.release
+  bookmarkRelease.value = typeof release === 'string' ? release : ''
+}
+
+function clearBookmark(): void {
+  bookmarkCode.value = ''
+  bookmarkRelease.value = ''
+  void router.replace({ path: route.path, query: {} })
+}
+
+watch(() => route.query.bookmark, syncBookmarkFromQuery)
 
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
@@ -284,5 +352,8 @@ async function reload() {
   }
 }
 
-onMounted(reload)
+onMounted(() => {
+  syncBookmarkFromQuery()
+  void reload()
+})
 </script>

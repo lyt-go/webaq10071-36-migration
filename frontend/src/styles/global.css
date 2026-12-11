@@ -262,3 +262,48 @@ h2 {
 .fail-tag { background: #fed7d7; color: #9b2c2c; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
 .warn-tag { background: #feebc8; color: #9a4b00; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
 .head-meta { color: var(--muted); font-size: 12px; }
+
+/* ===== 版本目录迁移：侧边栏版本图册入口 ===== */
+.side-release {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #2d5a48;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-release-title {
+  margin: 0 0 6px;
+  padding: 0 11px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #8fb3a3;
+  text-transform: uppercase;
+}
+a.nav-item.side-external { font-size: 12.5px; padding: 7px 11px; }
+
+/* ===== 加载序列书签核对横幅与高亮行 ===== */
+.bookmark-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fff7ed;
+  border: 1px solid #e3b778;
+  color: #7a4a12;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.bookmark-banner .link { white-space: nowrap; }
+.data-table tr.bookmark-row > td {
+  background: #fff3df;
+  box-shadow: inset 4px 0 0 #ab6e29;
+}
+.data-table tr.bookmark-row td:first-child { position: relative; }
+
+/* ===== 版本凭据面板内按钮对齐 ===== */
+.cred-panel .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
